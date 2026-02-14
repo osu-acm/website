@@ -1,32 +1,112 @@
 ---
-import "../styles/global.css";
+import Default from "../layouts/Default.astro";
+import OfficerCard from "@/components/OfficerCard.astro";
 
-// Components
-import { Footer, Header, OfficerTeam, Stats, WeAre } from "../components";
+interface Officer {
+  name: string;
+  role: string;
+  imagePath: string;
+}
+
+const officers: Officer[] = [
+  {
+    name: "Marat Muzaffarov",
+    role: "President",
+    imagePath: "/src/assets/officers/marat.png",
+  },
+  {
+  name: "Mahmoud Fakhry",
+  role: "Vice President",
+  imagePath: "/src/assets/officers/mahmoud.png",
+  },
+  {
+  name: "Justin Lee",
+  role: "Treasurer",
+  imagePath: "/src/assets/officers/justin.png",
+  },
+  {
+  name: "Noah Pragin",
+  role: "Project Manager",
+  imagePath: "/src/assets/officers/noah.png",
+  },
+  {
+  name: "Seth Gleason",
+  role: "Outreach Manager",
+  imagePath: "/src/assets/officers/seth.png",
+  },
+  {
+  name: "Jiya Pradhan",
+  role: "Secretary",
+  imagePath: "/src/assets/officers/jiya.png",
+  },
+  {
+  name: "Kellen Sullivan",
+  role: "Project Officer",
+  imagePath: "/src/assets/officers/kellen.png",
+  },
+  {
+  name: "Lauren Gliane",
+  role: "Project Officer",
+  imagePath: "/src/assets/officers/lauren.png",
+  },
+  {
+  name: "Ally Chen",
+  role: "Project Officer",
+  imagePath: "/src/assets/officers/ally.png",
+  },
+  {
+  name: "Faith Nambasa",
+  role: "Event Coordinator",
+  imagePath: "/src/assets/officers/faith.png",
+  },
+  {
+  name: "Daniel Martin",
+  role: "Event Coordinator",
+  imagePath: "/src/assets/officers/daniel.png",
+  },
+  {
+  name: "Zheng Chen",
+  role: "Event Coordinator",
+  imagePath: "/src/assets/officers/zheng.png",
+  },
+  {
+  name: "Vikram Vasudevan",
+  role: "Public Relations Officer",
+  imagePath: "/src/assets/officers/vikram.png",
+  },
+  {
+  name: "Siya Sonpatki",
+  role: "Social Media Manager",
+  imagePath: "/src/assets/officers/siya.png",
+  },
+  {
+  name: "Dylan Karambut",
+  role: "Graduate Advisor",
+  imagePath: "/src/assets/officers/dylan.png",
+  },
+
+];
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="icon" type="image/svg+xml" href="/acmlogo.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
-    <title>About Us - ACM @ OSU</title>
-  </head>
-  <body>
-    <main>
-      <Header client:load />
-      <Stats  client:load />
-      <WeAre client:load />
-      <OfficerTeam client:load />
-      <Footer />
-    </main>
-  </body>
-</html>
+<Default>
+  <div class="text-white max-w-[46rem] space-y-12 mx-8">
+    <div class="space-y-2">
+      <h2 class="text-5xl text-center font-semibold">       </h2>
+      <p class="text-justify">        </p>
+    </div>
+    <div class="space-y-2">
+      <h2 class="text-5xl text-center font-semibold mb-6">Our Team</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        {
+          officers.map((officer) => (
+            <OfficerCard
+              name={officer.name}
+              role={officer.role}
+              imagePath={officer.imagePath}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Default>

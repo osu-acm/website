@@ -1,34 +1,116 @@
 ---
-import "../styles/global.css";
+import Default from "../layouts/Default.astro";
+import Marquee from "@/components/ui/marquee";
+import { Icon } from "astro-icon/components";
 
-// Components
-import { CTA, Events, Features, Footer, Header, Hero } from "../components";
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/*.{jpeg,jpg,png}",
+);
+const imageResolvers = Object.values(images);
+
+const topMarqueeImages = imageResolvers.slice(0, imageResolvers.length / 2);
+const botMarqueeImages = imageResolvers.slice(imageResolvers.length / 2);
+
+const BANNER_MESSAGE = undefined;
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="icon" type="image/svg+xml" href="/acmlogo.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
-    <title>ACM - Oregon State University</title>
-  </head>
-  <body>
-    <main>
-      <Header client:load />
-      <Hero client:load />
-      <!-- <Form client:load /> -->
-      <Features client:load />
-      <Events client:load />
-      <CTA />
-      <Footer />
-    </main>
-  </body>
-</html>
+<Default bannerMessage={BANNER_MESSAGE}>
+  <div
+    class="my-5 mx-auto max-w-[50rem] bg-background text-white rounded-md font-mono drop-shadow-2xl border-2"
+  >
+  
+    <div class="border-b-2 h-6 pl-2 flex items-center space-x-2">
+      <div class="h-3 w-3 bg-white rounded-full"></div>
+      <div class="h-3 w-3 bg-white rounded-full"></div>
+      <div class="h-3 w-3 bg-white rounded-full"></div>
+    </div>
+    <!-- <Image
+      class="p-4 md:hidden"
+      src={heroAcm}
+      alt="Association for Computing Machinery"
+      height="300"
+    /> -->
+    <p class="font-bold text-4xl p-5 font-mono md:text-7xl md:p-7">
+
+      Artificial <br /> ‎ Intelligence <br />
+      ‎ ‎ ‎ Club @ OSU
+    </p>
+  </div>
+  <div class="space-y-2 text-white my-12 max-w-[60rem]">
+
+    <!-- <h3 class="text-2xl text-center font-semibold">
+      Kaushik Mitra guest speaker 
+      <span class="inline-flex items-center gap-1 align-middle pb-1">
+        <a
+          href="https://beav.es/AIC_Zoom"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-orange-400 hover:underline align-middle"
+        >
+          Zoom link
+        </a>
+        <Icon
+          name="external-link"
+          class="text-primary self-center align-middle"
+        />
+      </span>
+    </h3> -->
+
+
+    <h2 class="text-4xl text-center font-semibold">
+      Learn, build, and innovate with AI
+    </h2>
+    <p class="text-center px-12">
+    At OSU’s AI Club, students explore machine learning through hands-on
+    projects, interactive workshops, and talks from industry 
+      experts—building skills that go beyond the classroom. 
+    </p>
+    <h3 class="text-2xl text-center font-semibold">
+      Meetings on Wednesdays in Johnson 102 @ 6-7pm and 
+      <span class="inline-flex items-center gap-1 align-middle pb-1">
+        <a
+          href="https://beav.es/AIC_Zoom"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-orange-400 hover:underline align-middle"
+        >
+          Zoom
+        </a>
+        <Icon
+          name="external-link"
+          class="text-primary self-center align-middle"
+        />
+      </span>
+    </h3>
+  </div>
+  
+  <div class="my-4">
+    <Marquee className="[--duration:40s]">
+      {
+        topMarqueeImages.map((resolver) => (
+          <Image
+            class="rounded-lg h-64 w-auto overflow-hidden"
+            src={resolver()}
+            alt="ACM Event Image"
+            height="800"
+          />
+        ))
+      }
+    </Marquee>
+    <Marquee reverse className="[--duration:40s]">
+      {
+        botMarqueeImages.map((resolver) => (
+          <Image
+            class="rounded-lg h-64 w-auto overflow-hidden"
+            src={resolver()}
+            alt="ACM Event Image"
+            height="800"
+          />
+        ))
+      }
+    </Marquee>
+  </div>
+</Default>
